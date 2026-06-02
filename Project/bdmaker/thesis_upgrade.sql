@@ -1,0 +1,104 @@
+USE ai_learning;
+
+ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified TINYINT(1) NOT NULL DEFAULT 1;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+CREATE TABLE IF NOT EXISTS email_verifications(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ user_id INT NOT NULL,
+ email VARCHAR(100) NOT NULL,
+ code VARCHAR(10) NOT NULL,
+ expires_at DATETIME NOT NULL,
+ used_at DATETIME NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ INDEX(user_id),
+ INDEX(email),
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS password_resets(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ email VARCHAR(100) NOT NULL,
+ code VARCHAR(10) NOT NULL,
+ expires_at DATETIME NOT NULL,
+ used_at DATETIME NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ INDEX(email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS question_type ENUM('single','true_false','short') NOT NULL DEFAULT 'single';
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS acceptable_answers TEXT NULL;
+ALTER TABLE questions ADD COLUMN IF NOT EXISTS points INT NOT NULL DEFAULT 1;
+
+CREATE TABLE IF NOT EXISTS class_groups(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(120) NOT NULL,
+ description TEXT NULL,
+ created_by INT NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ INDEX(created_by),
+ FOREIGN KEY(created_by) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS group_students(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ group_id INT NOT NULL,
+ user_id INT NOT NULL,
+ added_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_group_student(group_id, user_id),
+ INDEX(user_id),
+ FOREIGN KEY(group_id) REFERENCES class_groups(id) ON DELETE CASCADE,
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS assigned_tests(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ teacher_id INT NOT NULL,
+ group_id INT NOT NULL,
+ subject VARCHAR(50) NOT NULL,
+ title VARCHAR(160) NOT NULL,
+ due_at DATETIME NULL,
+ time_limit INT NOT NULL DEFAULT 120,
+ question_count INT NOT NULL DEFAULT 10,
+ status ENUM('draft','published','closed') NOT NULL DEFAULT 'published',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ INDEX(teacher_id),
+ INDEX(group_id),
+ INDEX(subject),
+ FOREIGN KEY(teacher_id) REFERENCES users(id) ON DELETE CASCADE,
+ FOREIGN KEY(group_id) REFERENCES class_groups(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+ALTER TABLE results ADD COLUMN IF NOT EXISTS assignment_id INT NULL;
+ALTER TABLE results ADD INDEX IF NOT EXISTS idx_results_assignment(assignment_id);
+
+CREATE TABLE IF NOT EXISTS question_attempts(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ result_id INT NOT NULL,
+ question_id INT NULL,
+ user_id INT NOT NULL,
+ subject VARCHAR(50) NOT NULL,
+ selected_answer TEXT NULL,
+ is_correct TINYINT(1) NOT NULL DEFAULT 0,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ INDEX(result_id),
+ INDEX(question_id),
+ INDEX(user_id),
+ INDEX(subject),
+ FOREIGN KEY(result_id) REFERENCES results(id) ON DELETE CASCADE,
+ FOREIGN KEY(question_id) REFERENCES questions(id) ON DELETE SET NULL,
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS certificates(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ user_id INT NOT NULL,
+ subject VARCHAR(50) NOT NULL,
+ certificate_code VARCHAR(40) NOT NULL UNIQUE,
+ issued_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_certificate_subject(user_id, subject),
+ INDEX(user_id),
+ FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+UPDATE users SET email_verified = 1 WHERE role = 'teacher' OR email = 'example@gmail.com';
