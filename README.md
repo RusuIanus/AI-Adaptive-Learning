@@ -1,105 +1,59 @@
-# 🎓 Platforma Adaptive Learning
+# 🎓 AI Adaptive Learning Platform
 
-## 🇷🇴 Descriere
+## 📖 Overview
 
-Platforma Adaptive Learning este o aplicație web educațională dezvoltată în cadrul proiectului de curs pentru specialitatea **Tehnologii Informaționale**.
+AI Adaptive Learning Platform is a full-stack educational web application developed as a third-year university course project in Information Technologies.
 
-Scopul platformei este de a crea un mediu de învățare adaptivă care analizează performanța utilizatorilor și personalizează procesul de studiu pe baza rezultatelor obținute.
+The platform provides adaptive learning and testing capabilities, allowing students to improve their knowledge through personalized recommendations, performance analysis, and educational content.
 
-Sistemul utilizează principii inspirate din teoria **IRT (Item Response Theory)** pentru evaluarea nivelului de cunoștințe și identificarea punctelor slabe ale studentului.
-
----
-
-## 🇷🇺 Описание
-
-Platforma Adaptive Learning — образовательная веб-платформа, разработанная в рамках курсового проекта по специальности **Информационные технологии**.
-
-Основная цель платформы — предоставить адаптивную систему обучения, которая анализирует результаты пользователей, определяет слабые темы и предлагает персонализированные рекомендации для дальнейшего обучения.
-
-Система использует принципы, основанные на **IRT (Item Response Theory)**, для оценки уровня знаний и адаптации образовательного процесса.
+The system is inspired by Item Response Theory (IRT) concepts and includes separate roles for students and teachers.
 
 ---
 
-# 🚀 Funcționalități / Функциональность
+# 🚀 Features
 
-## 👨‍🎓 Student / Студент
+## 👨‍🎓 Student Features
 
-Studentul poate:
-
-* Înregistrare și autentificare
-* Confirmare email
-* Recuperare parolă
-* Acces la dashboard personal
-* Susținerea testelor adaptive
-* Mod Practice pentru exersare
-* Vizualizarea progresului
-* Analiza performanței
-* Identificarea temelor slabe
-* Recomandări personalizate
-* Acces la baza de cunoștințe
-* Obținerea certificatelor
-* Vizualizarea istoricului testelor
+* User registration and login
+* Email verification
+* Password recovery
+* Personal dashboard
+* Adaptive testing system
+* Practice mode
+* Knowledge base access
+* Performance analytics
+* Weak topic detection
+* Personalized recommendations
+* Progress tracking
+* Certificates
+* Reports history
 
 ---
 
-Студент может:
+## 👨‍🏫 Teacher Features
 
-* Регистрироваться и входить в систему
-* Подтверждать электронную почту
-* Восстанавливать пароль
-* Работать в личном кабинете
-* Проходить адаптивные тесты
-* Использовать режим практики
-* Отслеживать прогресс обучения
-* Просматривать результаты тестов
-* Получать рекомендации по обучению
-* Изучать материалы из базы знаний
-* Получать сертификаты
-* Просматривать историю прохождения тестов
-
----
-
-## 👨‍🏫 Teacher / Преподаватель
-
-Profesorul poate:
-
-* Gestiona grupuri de studenți
-* Adăuga studenți în grupuri
-* Crea și modifica teste
-* Gestiona întrebări
-* Crea și modifica discipline
-* Gestiona module și submodule
-* Atribui teste grupelor
-* Analiza rezultatele studenților
-* Vizualiza statistici
-* Analiza calitatea întrebărilor
-* Gestiona conținutul educațional
+* Teacher dashboard
+* Student group management
+* Student assignment management
+* Test creation and editing
+* Question management
+* Subject management
+* Module and submodule management
+* Knowledge base management
+* Performance analytics
+* Question quality analysis
+* Statistics and reporting
 
 ---
 
-Преподаватель может:
-
-* Создавать группы студентов
-* Управлять участниками групп
-* Создавать и изменять тесты
-* Добавлять и редактировать вопросы
-* Управлять предметами
-* Управлять модулями и подмодулями
-* Назначать тесты группам
-* Анализировать результаты студентов
-* Просматривать статистику
-* Анализировать качество вопросов
-* Управлять образовательным контентом
-
----
-
-# 🛠️ Tehnologii utilizate / Используемые технологии
+# 🛠️ Technologies
 
 ## Frontend
 
 * HTML5
 * CSS3
 * JavaScript
+* Bootstrap
 
 ## Backend
 
@@ -110,45 +64,26 @@ Profesorul poate:
 * MySQL
 * phpMyAdmin
 
-## Alte tehnologii / Дополнительные технологии
+## Tools
+
+* Git
+* GitHub
+* XAMPP
+* Postman
+
+## Additional Features
 
 * JSON Import System
-* PDF Export
+* PDF Certificate Generation
 * Session Management
+* Authentication & Authorization
 * Role-Based Access Control (RBAC)
-* Email Verification
-* Password Recovery System
 
 ---
 
-# 📂 Structura proiectului / Структура проекта
+# 🗄️ Database Structure
 
-```text
-Adaptive Learning Platform
-│
-├── admin/                 # Панель преподавателя
-├── api/                   # Backend логика и API
-├── data/                  # База знаний
-├── bdmaker/               # SQL-скрипты создания БД
-├── reports/               # Отчёты и сертификаты
-├── styles/                # CSS стили
-│
-├── index.php
-├── login.php
-├── register.php
-├── teacher_panel.php
-├── teacher.js
-├── import_code.php
-├── certificate.php
-├── report.php
-└── README.md
-```
-
----
-
-# 🗄️ Structura bazei de date / Структура базы данных
-
-Platforma utilizează o bază de date relațională formată din 14 tabele principale:
+The platform uses a relational MySQL database consisting of 14 interconnected tables:
 
 * users
 * subjects
@@ -167,125 +102,194 @@ Platforma utilizează o bază de date relațională formată din 14 tabele princ
 
 ---
 
-# 📥 Import întrebări din JSON / Импорт вопросов из JSON
+# 📥 JSON Question Import
 
-Platforma include un sistem de import automat al întrebărilor folosind fișiere JSON.
+The system includes an automatic JSON import module.
 
-Funcționalități:
+Features:
 
-* citirea fișierelor JSON;
-* validarea structurii datelor;
-* inserarea automată în MySQL;
-* actualizarea rapidă a bazei de întrebări.
-
----
-
-Платформа включает систему автоматического импорта вопросов через JSON-файлы.
-
-Система позволяет:
-
-* загружать большое количество вопросов;
-* проверять корректность структуры данных;
-* автоматически сохранять вопросы в MySQL;
-* ускорять наполнение образовательной базы.
+* Import large sets of questions
+* Validate question structure
+* Automatically insert data into MySQL
+* Simplify educational content management
 
 ---
 
-# 📊 Analiză și adaptivitate / Аналитика и адаптивность
+# 🔐 Security
 
-Platforma oferă:
+Implemented security mechanisms:
 
-* evaluarea performanței utilizatorilor;
-* identificarea temelor slabe;
-* recomandări personalizate;
-* monitorizarea progresului;
-* generarea certificatelor;
-* statistici pentru profesori.
-
----
-
-Платформа предоставляет:
-
-* анализ результатов обучения;
-* определение слабых тем;
-* персонализированные рекомендации;
-* отслеживание прогресса;
-* генерацию сертификатов;
-* статистику для преподавателей.
+* Password hashing
+* Session management
+* Role verification
+* Protected teacher-only sections
+* Email verification
+* Password recovery system
 
 ---
 
-# 🔐 Securitate / Безопасность
+# 📸 Screenshots
 
-Sistemul implementează:
+## Authentication
 
-* parole stocate sub formă hash;
-* verificarea rolurilor utilizatorilor;
-* protecția zonelor restricționate;
-* confirmarea emailului;
-* recuperarea parolei;
-* gestionarea sesiunilor.
+### Login & Registration
 
----
+![Login & Registration](screenshots/01_login_register.jpg)
 
-В системе реализованы:
-
-* хранение паролей в виде хэшей;
-* проверка ролей пользователей;
-* защита закрытых разделов;
-* подтверждение электронной почты;
-* восстановление пароля;
-* управление пользовательскими сессиями.
+User registration, authentication, email verification and password recovery.
 
 ---
 
-# ⚙️ Instalare / Установка
+## Student Dashboard
 
-1. Instalați XAMPP sau alt server PHP/MySQL.
-2. Importați baza de date utilizând scripturile SQL din folderul `bdmaker`.
-3. Configurați conexiunea la baza de date.
-4. Porniți Apache și MySQL.
-5. Accesați aplicația prin browser.
+### Main Dashboard
+
+![Student Dashboard](screenshots/02_student_dashboard.jpg)
+
+Student learning overview and statistics.
+
+### Subject Progress
+
+![Subject Progress](screenshots/03_subjects_progress.jpg)
+
+Progress tracking across learning domains.
+
+### Adaptive Testing
+
+![Adaptive Testing](screenshots/04_adaptive_tests.jpg)
+
+Adaptive testing system inspired by IRT principles.
+
+### Knowledge Base
+
+![Knowledge Base](screenshots/05_knowledge_base.jpg)
+
+Educational content organized into modules and submodules.
+
+### Reports & Certificates
+
+![Reports & Certificates](screenshots/06_reports_certificates.jpg)
+
+Automatic report generation and certificate management.
+
+### Learning Recommendations
+
+![Learning Recommendations](screenshots/07_learning_recommendations.jpg)
+
+Personalized recommendations based on performance.
+
+### Student Analytics
+
+![Student Analytics](screenshots/08_student_analytics.jpg)
+
+Performance monitoring and learning statistics.
 
 ---
 
-1. Установите XAMPP или другой сервер с PHP и MySQL.
-2. Импортируйте SQL-структуру из папки `bdmaker`.
-3. Настройте подключение к базе данных.
-4. Запустите Apache и MySQL.
-5. Откройте проект через браузер.
+## Database
+
+### Database Structure
+
+![Database Structure](screenshots/09_database_structure.jpg)
+
+Relational MySQL database architecture.
 
 ---
 
-# 🎯 Scopul proiectului / Цель проекта
+## Teacher Dashboard
 
-Acest proiect a fost realizat ca proiect de curs pentru anul III la specialitatea **Tehnologii Informaționale**.
+### Teacher Dashboard
 
-Obiectivul principal este dezvoltarea unei platforme educaționale moderne care combină:
+![Teacher Dashboard](screenshots/10_teacher_dashboard.jpg)
 
-* dezvoltarea web;
-* administrarea bazelor de date;
-* sisteme adaptive de învățare;
-* gestionarea utilizatorilor;
-* analiza performanței educaționale.
+Teacher administration panel.
+
+### Group Management
+
+![Group Management](screenshots/11_group_management.jpg)
+
+Managing student groups.
+
+### Test Assignment
+
+![Test Assignment](screenshots/12_test_assignment.jpg)
+
+Assigning tests to groups and students.
+
+### Question Management
+
+![Question Management](screenshots/13_question_management.jpg)
+
+Creating and editing questions.
+
+### Subject Management
+
+![Subject Management](screenshots/14_subject_management.jpg)
+
+Managing educational subjects and content.
+
+### Question Analytics
+
+![Question Analytics](screenshots/15_question_analytics.jpg)
+
+Question quality analysis and statistics.
 
 ---
 
-Данный проект был разработан как курсовая работа 3 курса по специальности **Информационные технологии**.
+## Architecture
 
-Основная цель проекта — создание современной образовательной платформы, объединяющей:
+### Teacher Panel
 
-* веб-разработку;
-* проектирование баз данных;
-* адаптивное обучение;
-* управление пользователями;
-* анализ образовательных результатов.
+![Teacher Panel](screenshots/16_teacher_panel.jpg)
+
+Role-based teacher functionality.
+
+### Project Structure
+
+![Project Structure](screenshots/17_project_structure.jpg)
+
+Project directory structure and organization.
 
 ---
 
-# 👨‍💻 Autor / Автор
+# ⚙️ Installation
 
-Student, anul III
-Specialitatea: Tehnologii Informaționale
+1. Install XAMPP or another PHP/MySQL environment.
+2. Import the SQL database structure from the `bdmaker` directory.
+3. Configure database connection settings.
+4. Start Apache and MySQL.
+5. Open the application in your browser.
 
-**Platforma Adaptive Learning**
+---
+
+# 🎯 Educational Purpose
+
+This project was developed as a third-year university course project for the Information Technologies specialization.
+
+The goal of the project is to combine:
+
+* Web Development
+* Database Design
+* Adaptive Learning Systems
+* User Management
+* Educational Analytics
+
+---
+
+# 🔗 Repository
+
+GitHub Repository:
+
+https://github.com/RusuIanus/AI-Adaptive-Learning
+
+---
+
+# 👨‍💻 Author
+
+Ianuș Rusu
+
+3rd Year Student – Information Technologies
+
+State University of Moldova
+
+Course Project – 2026
